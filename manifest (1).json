@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Зёма — уход за котом",
+  "short_name": "Зёма",
+  "description": "Игра, где нужно ухаживать за котом Зёмой: кормить, гладить и играть.",
+  "lang": "ru",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffc58a",
+  "theme_color": "#ffb86b",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
