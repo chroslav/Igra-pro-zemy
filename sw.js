@@ -1,13 +1,12 @@
-const CACHE = 'zema-v1';
-const FILES = [
-  './', './index.html', './manifest.json',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
-  './img/normal.jpg', './img/normal2.jpg', './img/happy.jpg', './img/happy2.jpg',
-  './img/sad.jpg', './img/sleepy.jpg', './img/hungry.jpg', './img/play.jpg', './img/pet.jpg'
-];
+const CACHE = 'zema-v2';
+const FILES = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
